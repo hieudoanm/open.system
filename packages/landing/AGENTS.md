@@ -11,6 +11,7 @@ pnpm format       # prettier --write
 pnpm lint
 pnpm typecheck
 pnpm build        # static export -> out/
+pnpm e2e:screenshots  # render out/ into screenshots/*.png
 ```
 
 ## Conventions
@@ -21,6 +22,8 @@ pnpm build        # static export -> out/
 - `src/components/molecules/` mirrors the shared components used by sibling
   `open.*` landing repos — pass content via props rather than forking them.
 - `/info/` is local-only browser telemetry; never upload or persist readings.
+- `e2e/screenshots.mjs` renders the production export with Playwright into
+  `screenshots/`; regenerate those PNGs after intentional visual changes.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

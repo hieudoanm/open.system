@@ -23,7 +23,12 @@ pnpm --filter @open.system/landing typecheck
 pnpm --filter @open.system/landing build
 ```
 
-The static export is written to `packages/landing/out/`.
+The static export is written to `packages/landing/out/`. Regenerate visual
+reference screenshots after intentional UI changes:
+
+```bash
+pnpm --filter @open.system/landing e2e:screenshots
+```
 
 ## Repository checks
 
