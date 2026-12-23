@@ -13,7 +13,7 @@ usage() {
 Usage: install.sh [--binary]
 
 Install OpenSystem from the latest release. On macOS the preferred artifact is
-the OpenSystem.app bundle zip. --binary installs the raw executable into
+the OpenSystem.app bundle DMG. --binary installs the raw executable into
 INSTALL_DIR instead (default ~/.local/bin).
 EOF
 }
@@ -83,21 +83,24 @@ fi
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
-ZIP="$TMP/desktop-open-system-macos.zip"
-if download "desktop-open-system-macos.zip" "$ZIP" && unzip -q "$ZIP" -d "$TMP"; then
+DMG="$TMP/desktop-open-system-macos.dmg"
+if download "desktop-open-system-macos.dmg" "$DMG" \
+    && hdiutil attach "$DMG" -mountpoint "$TMP/mnt" -nobrowse -quiet; then
   MACHINE_ARCH="$(uname -m)"
   [ "$MACHINE_ARCH" = "arm64" ] || MACHINE_ARCH="x86_64"
-  SRC="$TMP/$MACHINE_ARCH/$APP_NAME.app"
+  SRC="$TMP/mnt/$MACHINE_ARCH/$APP_NAME.app"
   if [ -d "$SRC" ]; then
     DEST="/Applications"
     [ -w "$DEST" ] || { DEST="$HOME/Applications"; mkdir -p "$DEST"; }
     rm -rf "$DEST/$APP_NAME.app"
     cp -R "$SRC" "$DEST/$APP_NAME.app"
+    hdiutil detach "$TMP/mnt" -quiet
     xattr -dr com.apple.quarantine "$DEST/$APP_NAME.app" 2>/dev/null || true
     echo "OpenSystem installed to $DEST/$APP_NAME.app"
     echo "First launch: right-click → Open (ad-hoc signed build)."
     exit 0
   fi
+  hdiutil detach "$TMP/mnt" -quiet || true
 fi
 
 echo "Release app bundle unavailable; trying the raw binary/source fallback..." >&2

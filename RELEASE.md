@@ -8,7 +8,7 @@ quiet Linear-inspired interface.
 
 | Platform            | Asset                                      |
 | ------------------- | ------------------------------------------ |
-| macOS app bundle    | `desktop-open-system-macos.zip`            |
+| macOS app bundle    | `desktop-open-system-macos.dmg`            |
 | macOS Apple Silicon | `desktop-open-system-aarch64-apple-darwin` |
 | macOS Intel         | `desktop-open-system-x86_64-apple-darwin`  |
 

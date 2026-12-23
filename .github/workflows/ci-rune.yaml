@@ -69,7 +69,8 @@ jobs:
           mkdir -p dist staging/arm64 staging/x86_64
           cp -R "packages/apps/desktop/rune/target/dist/stage-arm64/OpenSystem.app" staging/arm64/
           cp -R "packages/apps/desktop/rune/target/dist/stage-x86_64/OpenSystem.app" staging/x86_64/
-          (cd staging && zip -qry "$GITHUB_WORKSPACE/dist/desktop-open-system-macos.zip" arm64 x86_64)
+          hdiutil create -volname OpenSystem -srcfolder staging -ov -format UDZO \
+            "$GITHUB_WORKSPACE/dist/desktop-open-system-macos.dmg"
           cp packages/apps/desktop/rune/target/dist/bin/desktop-open-system-* dist/
       - name: Upload artifacts
         uses: actions/upload-artifact@v7.0.2
