@@ -15,6 +15,9 @@ command -v rsvg-convert >/dev/null 2>&1 || {
 cp "$BRANDING_SVG/logo.svg" "$PUBLIC_DIR/logo.svg"
 cp "$BRANDING_SVG/favicon.svg" "$PUBLIC_DIR/favicon.svg"
 rsvg-convert -w 1200 -h 630 -o "$PUBLIC_DIR/og.png" "$BRANDING_SVG/og.svg"
+rsvg-convert -w 180 -h 180 -o "$PUBLIC_DIR/apple-touch-icon.png" "$BRANDING_SVG/square.svg"
+rsvg-convert -w 192 -h 192 -o "$PUBLIC_DIR/icon-192.png" "$BRANDING_SVG/square.svg"
+rsvg-convert -w 512 -h 512 -o "$PUBLIC_DIR/icon-512.png" "$BRANDING_SVG/square.svg"
 
 if command -v magick >/dev/null 2>&1; then
   magick -background none "$PUBLIC_DIR/logo.svg" \

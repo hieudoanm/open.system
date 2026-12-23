@@ -1,0 +1,10 @@
+/* TEAM */
+Project: OpenSystem — native macOS system information
+Site: https://hieudoanm.github.io/open.system/
+Source: https://github.com/hieudoanm/open.system
+Author: Hieu Doan
+
+/* SITE */
+Last update: 2026/12/23
+Language: English
+Doctype: HTML5

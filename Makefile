@@ -1,5 +1,6 @@
 .PHONY: all check rune-check landing-check assets install release clean \
-	rune-fmt rune-clippy rune-test landing-format landing-lint landing-typecheck landing-build
+	rune-fmt rune-clippy rune-test landing-format landing-lint landing-typecheck \
+	landing-test landing-build
 
 RUNE_DIR := packages/apps/desktop/rune
 LANDING_DIR := packages/landing
@@ -26,10 +27,13 @@ landing-lint:
 landing-typecheck:
 	cd $(LANDING_DIR) && pnpm typecheck
 
+landing-test:
+	cd $(LANDING_DIR) && pnpm test:coverage
+
 landing-build:
 	cd $(LANDING_DIR) && pnpm build
 
-landing-check: landing-lint landing-typecheck landing-build
+landing-check: landing-lint landing-typecheck landing-test landing-build
 
 assets:
 	./assets/svg-to-png.sh

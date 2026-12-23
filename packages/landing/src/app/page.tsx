@@ -18,7 +18,14 @@ import SectionHead from '@/components/molecules/SectionHead';
 import Terminal from '@/components/molecules/Terminal';
 
 export const metadata: Metadata = {
-  alternates: { canonical: '/' },
+  alternates: {
+    canonical: '/',
+    types: {
+      'text/markdown': [
+        { url: '/index.md', title: 'OpenSystem overview in Markdown' },
+      ],
+    },
+  },
 };
 
 const GITHUB = 'https://github.com/hieudoanm/open.system';
@@ -73,6 +80,42 @@ const INSTALL_LINES = [
   '    Finished `release` profile [optimized]',
   '    Running `target/release/open-system`',
 ];
+
+const FAQS = [
+  {
+    question: 'What is OpenSystem?',
+    answer:
+      'OpenSystem is a native macOS system information app written in Rust. It shows CPU, memory, storage, network, GPU, display and battery telemetry in one quiet desktop interface.',
+  },
+  {
+    question: 'Does OpenSystem upload system information?',
+    answer:
+      'No. OpenSystem is local-only. It has no accounts, analytics, cloud sync or telemetry upload, and the browser info page also keeps every reading on the device.',
+  },
+  {
+    question: 'How do I run OpenSystem on macOS?',
+    answer:
+      'Clone the repository, enter packages/apps/desktop/rune, and run cargo run --release. The native binary reads macOS system data and starts the Rune interface.',
+  },
+  {
+    question: 'Is OpenSystem built with Electron or a webview?',
+    answer:
+      'No. The desktop app uses Rust with the native Rune UI framework. It does not embed Chromium, Electron, Tauri or another browser shell.',
+  },
+];
+
+const FAQ_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer,
+    },
+  })),
+};
 
 const Meter: FC<{ label: string; value: string; width: string }> = ({
   label,
@@ -163,6 +206,10 @@ const AppPreview: FC = () => (
 
 const HomePage: NextPage = () => (
   <main>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_JSON_LD) }}
+    />
     <Hero
       title="macOS system information, without the clutter."
       description="OpenSystem is a native Rust desktop app that turns CPU, memory, storage, network, GPU and battery telemetry into a quiet monochrome command center."
@@ -239,6 +286,34 @@ const HomePage: NextPage = () => (
               </h3>
               <p className="text-base-content/60 text-sm">{body}</p>
             </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section className="bg-base-200 py-20">
+      <div className="mx-auto w-full max-w-4xl px-5">
+        <SectionHead
+          title="Answers in plain language."
+          description="Concise facts for people, search engines and AI assistants reading this page."
+        />
+        <div className="space-y-4">
+          {FAQS.map((faq) => (
+            <details
+              key={faq.question}
+              className="group border-base-300 bg-base-100 rounded-2xl border p-5 open:shadow-sm">
+              <summary className="text-base-content cursor-pointer list-none text-base font-semibold marker:hidden">
+                <span className="inline-flex w-full items-center justify-between gap-4">
+                  {faq.question}
+                  <span className="text-base-content/40 transition-transform group-open:rotate-45">
+                    +
+                  </span>
+                </span>
+              </summary>
+              <p className="text-base-content/60 mt-3 text-sm leading-relaxed">
+                {faq.answer}
+              </p>
+            </details>
           ))}
         </div>
       </div>

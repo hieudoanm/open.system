@@ -1,0 +1,55 @@
+# OpenSystem — detailed reference
+
+OpenSystem is a native macOS system-information application written in Rust. It presents machine telemetry in a dense, quiet, monochrome interface inspired by Linear.
+
+## Canonical URLs
+
+- Landing page: https://hieudoanm.github.io/open.system/
+- Browser telemetry page: https://hieudoanm.github.io/open.system/info/
+- Source repository: https://github.com/hieudoanm/open.system
+
+## What the app monitors
+
+- CPU: per-core utilization, frequency, load averages and process counts
+- Memory: physical memory, swap pressure, wired memory and available memory
+- Storage: mounted volumes, filesystems, capacity and free space
+- Network: interface throughput, packet totals and addresses
+- GPU and display: graphics hardware, acceleration and display metadata
+- Power: charge state, cycle count, power source and battery condition on portable Macs
+
+## Privacy model
+
+OpenSystem reads local machine state only. It does not require accounts, does not use analytics, does not synchronize to a cloud service and does not upload measurements. The `/info/` browser page likewise renders browser-exposed signals locally in memory.
+
+## Technology
+
+- Desktop interface: Rust + Rune + rune-kit
+- System sampling: sysinfo plus macOS `pmset` battery data
+- Landing site: Next.js static export, Tailwind CSS and DaisyUI
+- License: MIT
+
+## Build from source
+
+```sh
+git clone https://github.com/hieudoanm/open.system
+cd open.system/packages/apps/desktop/rune
+cargo run --release
+```
+
+## Direct answers
+
+### What is OpenSystem?
+
+OpenSystem is a native macOS system information app written in Rust. It shows CPU, memory, storage, network, GPU, display and battery telemetry in one local desktop interface.
+
+### Does OpenSystem upload system information?
+
+No. OpenSystem is local-only. Neither the desktop app nor the `/info/` browser telemetry page uploads measurements.
+
+### How do I run OpenSystem?
+
+Clone `https://github.com/hieudoanm/open.system`, enter `packages/apps/desktop/rune`, and run `cargo run --release` on macOS.
+
+### Is OpenSystem a webview app?
+
+No. The desktop app uses Rust with the native Rune UI framework rather than Electron, Tauri or an embedded browser shell.

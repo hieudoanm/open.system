@@ -20,6 +20,7 @@ pnpm install
 pnpm --filter @open.system/landing dev
 pnpm --filter @open.system/landing lint
 pnpm --filter @open.system/landing typecheck
+pnpm --filter @open.system/landing test:coverage
 pnpm --filter @open.system/landing build
 ```
 

@@ -1,0 +1,32 @@
+# OpenSystem
+
+> Native Rust system information app for macOS with live CPU, memory, storage, network, GPU and battery telemetry in a monochrome Linear-inspired interface.
+
+- Repository: https://github.com/hieudoanm/open.system
+- Site: https://hieudoanm.github.io/open.system/
+- Browser telemetry: https://hieudoanm.github.io/open.system/info/
+- License: MIT
+
+## Key facts
+
+- OpenSystem is local-first and privacy-first: it has no accounts, analytics, cloud sync or telemetry upload.
+- The desktop app is written in Rust and uses the native Rune UI framework rather than an embedded browser shell.
+- The `/info/` page demonstrates browser-visible device, display, hardware, network, battery and storage signals entirely client-side.
+- The project can be built from source with Cargo from `packages/apps/desktop/rune`.
+
+## Build
+
+```sh
+git clone https://github.com/hieudoanm/open.system
+cd open.system/packages/apps/desktop/rune
+cargo run --release
+```
+
+## Pages
+
+- [OpenSystem overview](https://hieudoanm.github.io/open.system/index.md): product features, privacy model, build steps and direct answers
+- [Browser telemetry](https://hieudoanm.github.io/open.system/info/index.md): local-only browser signal reference
+
+## More detail
+
+- [llms-full.txt](https://hieudoanm.github.io/open.system/llms-full.txt): expanded machine-readable project reference

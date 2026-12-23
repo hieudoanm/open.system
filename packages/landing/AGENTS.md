@@ -10,6 +10,7 @@ pnpm dev          # local dev server
 pnpm format       # prettier --write
 pnpm lint
 pnpm typecheck
+pnpm test:coverage  # vitest with enforced 80% coverage thresholds
 pnpm build        # static export -> out/
 pnpm e2e:screenshots  # render out/ into screenshots/*.png
 ```
@@ -24,6 +25,10 @@ pnpm e2e:screenshots  # render out/ into screenshots/*.png
 - `/info/` is local-only browser telemetry; never upload or persist readings.
 - `e2e/screenshots.mjs` renders the production export with Playwright into
   `screenshots/`; regenerate those PNGs after intentional visual changes.
+- SEO/GEO metadata covers `sitemap.ts`, `robots.ts`, `manifest.ts`,
+  `public/{humans,llms,llms-full}.txt`, and Markdown alternates in
+  `public/index.md` and `public/info/index.md`; keep them synchronized with
+  route and product-copy changes.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
