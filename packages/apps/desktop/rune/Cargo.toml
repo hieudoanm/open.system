@@ -1,0 +1,19 @@
+[package]
+name = "open-system-rune"
+version = "0.0.1"
+edition = "2021"
+license = "MIT"
+description = "OpenSystem — a Linear-inspired native macOS system information app built with Rune"
+
+[[bin]]
+name = "open-system"
+path = "src/main.rs"
+
+[lib]
+name = "open_system_rune"
+path = "src/lib.rs"
+
+[dependencies]
+rune = { git = "https://github.com/anomalyco/rune", rev = "be1ddc976a440563649e9b78f1044d9f7699f799" }
+rune-kit = { git = "https://github.com/anomalyco/rune", rev = "be1ddc976a440563649e9b78f1044d9f7699f799", default-features = false, features = ["shell-layout", "table", "extra-widgets"] }
+sysinfo = "=0.40.5"

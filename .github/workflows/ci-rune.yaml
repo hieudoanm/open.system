@@ -1,0 +1,80 @@
+name: CI / Rune
+
+permissions:
+  contents: read
+
+'on':
+  push:
+    branches: ['master']
+    paths:
+      - 'packages/apps/desktop/rune/**'
+      - '.github/workflows/ci-rune.yaml'
+      - 'rust-toolchain.toml'
+      - 'Makefile'
+  pull_request:
+    paths:
+      - 'packages/apps/desktop/rune/**'
+      - '.github/workflows/ci-rune.yaml'
+      - 'rust-toolchain.toml'
+      - 'Makefile'
+  workflow_dispatch:
+
+concurrency:
+  group: ci-rune-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rune-quality:
+    name: Rune - Quality
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: packages/apps/desktop/rune
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2.9.3
+        with:
+          workspaces: packages/apps/desktop/rune
+      - name: Check formatting
+        run: cargo fmt -- --check
+      - name: Clippy
+        run: cargo clippy --all-targets -- -D warnings
+      - name: Test
+        run: cargo test
+
+  rune-build:
+    name: Rune - macOS release
+    if: github.event_name != 'pull_request'
+    needs: rune-quality
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2.9.3
+        with:
+          workspaces: packages/apps/desktop/rune
+      - name: Build app bundles and binaries
+        run: packages/apps/desktop/rune/scripts/package-app.sh
+      - name: Package release artifacts
+        run: |
+          mkdir -p dist staging/arm64 staging/x86_64
+          cp -R "packages/apps/desktop/rune/target/dist/stage-arm64/OpenSystem.app" staging/arm64/
+          cp -R "packages/apps/desktop/rune/target/dist/stage-x86_64/OpenSystem.app" staging/x86_64/
+          (cd staging && zip -qry "$GITHUB_WORKSPACE/dist/desktop-open-system-macos.zip" arm64 x86_64)
+          cp packages/apps/desktop/rune/target/dist/bin/desktop-open-system-* dist/
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: desktop-open-system-macos
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 7

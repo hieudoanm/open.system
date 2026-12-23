@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f7f7f7"/>
+  <rect x="72" y="72" width="1056" height="486" rx="48" fill="#111111"/>
+  <g transform="translate(140 190) scale(1)">
+    <path fill="#f7f7f7" d="M207.06,72.67A111.24,111.24,0,0,0,128,40h-.4C66.07,40.21,16,91,16,153.13V176a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V152A111.25,111.25,0,0,0,207.06,72.67ZM224,176H119.71l54.76-75.3a8,8,0,0,0-12.94-9.42L99.92,176H32V153.13c0-3.08.15-6.12.43-9.13H56a8,8,0,0,0,0-16H35.27c10.32-38.86,44-68.24,84.73-71.66V80a8,8,0,0,0,16,0V56.33A96.14,96.14,0,0,1,221,128H200a8,8,0,0,0,0,16h23.67c.21,2.65.33,5.31.33,8Z"/>
+  </g>
+  <text x="440" y="268" fill="#f7f7f7" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="86" font-weight="700" letter-spacing="-3">OpenSystem</text>
+  <text x="444" y="348" fill="#a3a3a3" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="32">Native macOS system information</text>
+  <text x="444" y="424" fill="#f7f7f7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24">CPU · Memory · Disk · Network · GPU · Power</text>
+</svg>
