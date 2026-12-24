@@ -2,7 +2,8 @@
 
 Static landing site for [open.system](https://github.com/hieudoanm/open.system)
 — native macOS system information, plus the local-only `/info/` browser
-telemetry inspector. Next.js 16 static export + Tailwind CSS v4 + DaisyUI 5.
+telemetry inspector and `/status/` service-status monitor. Next.js 16 static
+export + Tailwind CSS v4 + DaisyUI 5.
 
 Deployed to GitHub Pages at <https://hieudoanm.github.io/open.system/>.
 
@@ -28,7 +29,7 @@ basePath and writes 16:9 PNGs to `screenshots/`.
 The static export includes canonical/social metadata, Open Graph images, JSON-LD
 structured data, `sitemap.xml`, crawler-friendly `robots.txt`, a web app
 manifest, `humans.txt`, `llms.txt`, `llms-full.txt`, and Markdown alternates for
-`/` and `/info/`. Keep those files synchronized when product copy, routes or
-install instructions change.
+`/`, `/info/` and `/status/`. Keep those files synchronized when product copy,
+routes or install instructions change.
 
 See `AGENTS.md` for structure and conventions.

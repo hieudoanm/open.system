@@ -5,7 +5,7 @@
 - **Desktop static checks:** `cargo fmt -- --check` and `cargo clippy
 --all-targets -- -D warnings`.
 - **Landing checks:** `pnpm lint`, `pnpm typecheck` and `pnpm build`.
-- **Visual verification:** screenshot `/` and `/info/` after significant UI
-  changes.
+- **Visual verification:** screenshot `/`, `/info/` and `/status/` after
+  significant UI changes.
 - **Release validation:** package script must produce `.app` bundles for
   arm64 and x86_64 on macOS.

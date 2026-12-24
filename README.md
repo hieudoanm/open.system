@@ -10,7 +10,7 @@ Native macOS system information, rendered as a calm monochrome command center.
 
 **Live site:** [hieudoanm.github.io/open.system](https://hieudoanm.github.io/open.system/)
 
-OpenSystem is a native Rust + Rune desktop app for understanding a Mac at a glance: CPU cores, memory pressure, storage, network interfaces, GPUs, load averages, uptime and battery health. The repository also contains a static landing site with a privacy-first `/info/` page that inspects the signals exposed to the current browser.
+OpenSystem is a native Rust + Rune desktop app for understanding a Mac at a glance: CPU cores, memory pressure, storage, network interfaces, GPUs, load averages, uptime and battery health. The repository also contains a static landing site with a privacy-first `/info/` page that inspects the signals exposed to the current browser, plus a `/status/` monitor for public service statuspages.
 
 ## Features
 
@@ -18,15 +18,16 @@ OpenSystem is a native Rust + Rune desktop app for understanding a Mac at a glan
 - **Real machine telemetry** — powered by `sysinfo`, plus `pmset` for macOS battery details.
 - **Linear-inspired interface** — layered cards, dense metrics, quiet light/dark visual language.
 - **Browser telemetry page** — local-only device, display, hardware, network, battery and storage signals.
+- **Service status monitor** — searchable public statuspage overview with manual and automatic refresh.
 - **Static landing site** — Next.js 16 static export for GitHub Pages.
-- **Local-first privacy** — no accounts, analytics, telemetry upload or cloud dependency.
+- **Local-first privacy** — no accounts, analytics, telemetry upload or cloud dependency for machine telemetry; service-status checks go directly browser-to-provider.
 
 ## Repository layout
 
 ```text
 packages/
   apps/desktop/rune/    # native Rust/Rune macOS app (binary: open-system)
-  landing/              # Next.js static site: / and /info/
+  landing/              # Next.js static site: /, /info/ and /status/
 assets/                 # canonical branding SVGs and generated PNGs
 docs/                   # numbered product/engineering specification
 scripts/                # install, local-install and release helpers

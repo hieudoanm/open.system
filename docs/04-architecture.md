@@ -11,9 +11,9 @@ packages/apps/desktop/rune
 └── tests/          # headless state/view tests
 
 packages/landing
-├── src/app/          # routes: / and /info/
-├── src/components/   # shared molecules + SystemInfo client component
-└── src/lib/          # browser telemetry collection utilities
+├── src/app/          # routes: /, /info/ and /status/
+├── src/components/   # shared molecules + client tools
+└── src/lib/          # telemetry and service-status utilities
 ```
 
 ## Key decisions
@@ -23,4 +23,6 @@ packages/landing
 - Data collection is separated from rendering so tests can construct the
   view tree headlessly.
 - `/info/` is a client-side browser capability reader, not a server API.
+- `/status/` is a client-side statuspage aggregator; browsers call provider
+  status APIs directly and OpenSystem never proxies or stores the readings.
 - The landing site is a static export; there is no backend.

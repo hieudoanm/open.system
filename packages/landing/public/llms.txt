@@ -5,6 +5,7 @@
 - Repository: https://github.com/hieudoanm/open.system
 - Site: https://hieudoanm.github.io/open.system/
 - Browser telemetry: https://hieudoanm.github.io/open.system/info/
+- Service status: https://hieudoanm.github.io/open.system/status/
 - License: MIT
 
 ## Key facts
@@ -12,6 +13,7 @@
 - OpenSystem is local-first and privacy-first: it has no accounts, analytics, cloud sync or telemetry upload.
 - The desktop app is written in Rust and uses the native Rune UI framework rather than an embedded browser shell.
 - The `/info/` page demonstrates browser-visible device, display, hardware, network, battery and storage signals entirely client-side.
+- The `/status/` page monitors public service status APIs with search, manual refresh and two-minute automatic refresh.
 - The project can be built from source with Cargo from `packages/apps/desktop/rune`.
 
 ## Build
@@ -26,6 +28,7 @@ cargo run --release
 
 - [OpenSystem overview](https://hieudoanm.github.io/open.system/index.md): product features, privacy model, build steps and direct answers
 - [Browser telemetry](https://hieudoanm.github.io/open.system/info/index.md): local-only browser signal reference
+- [Service status](https://hieudoanm.github.io/open.system/status/index.md): direct browser-to-provider status monitoring reference
 
 ## More detail
 

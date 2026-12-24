@@ -30,15 +30,15 @@ dense enough for operators, calm enough to leave open while working.
 
 ## Application surface
 
-| Surface                      | Purpose                                             |
-| ---------------------------- | --------------------------------------------------- |
-| `packages/apps/desktop/rune` | Native macOS telemetry app (`open-system`)          |
-| `packages/landing`           | Marketing site and local browser `/info/` inspector |
-| `assets`                     | Brand sources and generated site/release artwork    |
-| `scripts`                    | Install and release automation                      |
+| Surface                      | Purpose                                                   |
+| ---------------------------- | --------------------------------------------------------- |
+| `packages/apps/desktop/rune` | Native macOS telemetry app (`open-system`)                |
+| `packages/landing`           | Marketing site, `/info/` inspector and `/status/` monitor |
+| `assets`                     | Brand sources and generated site/release artwork          |
+| `scripts`                    | Install and release automation                            |
 
 ## Current implementation status
 
-The Rune desktop app and landing `/info/` experience are implemented and
-validated locally. Release packaging and GitHub Pages deployment are scaffolded
-through GitHub Actions.
+The Rune desktop app, landing `/info/` experience and `/status/` service
+monitor are implemented and validated locally. Release packaging and GitHub
+Pages deployment are scaffolded through GitHub Actions.

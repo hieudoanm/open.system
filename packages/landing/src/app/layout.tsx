@@ -23,6 +23,7 @@ const NAV_LINKS: { label: string; href: string }[] = [
   { label: 'Features', href: '/#features' },
   { label: 'Install', href: '/#install' },
   { label: 'Browser info', href: '/info/' },
+  { label: 'Service status', href: '/status/' },
 ];
 
 const KEYWORDS = [
@@ -35,6 +36,7 @@ const KEYWORDS = [
   'battery health',
   'hardware telemetry',
   'privacy-first monitoring',
+  'service status monitor',
 ];
 
 export const metadata: Metadata = {

@@ -1,6 +1,6 @@
 # 06 — API Specification
 
-OpenSystem has no network API.
+OpenSystem has no first-party network API.
 
 ## Desktop internal boundaries
 
@@ -22,3 +22,12 @@ OpenSystem has no network API.
 
 All browser data remains in page memory unless the user explicitly copies the
 report to the clipboard.
+
+## Public statuspage APIs used by `/status/`
+
+The browser requests each registered statuspage `/api/v2/status.json` endpoint
+with a ten-second timeout and no-store cache semantics. Responses use the
+Statuspage shape: `status.indicator`, `status.description` and `page.url`.
+Failed or malformed responses are rendered as `unknown`. These direct
+browser-to-provider requests are the feature itself; OpenSystem does not
+proxy, receive, persist or analyze them.

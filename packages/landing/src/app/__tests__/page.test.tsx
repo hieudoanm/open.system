@@ -21,7 +21,7 @@ describe('HomePage', () => {
       screen.getByRole('heading', { name: /one cargo command away/i })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { name: /browser-visible signals too/i })
+      screen.getByRole('heading', { name: /companion browser tools/i })
     ).toBeInTheDocument();
     expect(
       screen.getByRole('heading', {
@@ -55,6 +55,9 @@ describe('HomePage', () => {
     expect(
       screen.getByRole('link', { name: /view on github/i })
     ).toHaveAttribute('href', 'https://github.com/hieudoanm/open.system');
+    expect(
+      screen.getByRole('link', { name: /open service status/i })
+    ).toHaveAttribute('href', '/status');
   });
 
   it('renders citation-friendly FAQ content and FAQ structured data', () => {
@@ -76,9 +79,12 @@ describe('HomePage', () => {
       mainEntity: { name: string; acceptedAnswer: { text: string } }[];
     };
     expect(jsonLd['@type']).toBe('FAQPage');
-    expect(jsonLd.mainEntity).toHaveLength(4);
+    expect(jsonLd.mainEntity).toHaveLength(5);
     expect(jsonLd.mainEntity.map((item) => item.name)).toContain(
       'Is OpenSystem built with Electron or a webview?'
+    );
+    expect(jsonLd.mainEntity.map((item) => item.name)).toContain(
+      'Does the service status page use network requests?'
     );
   });
 

@@ -17,3 +17,10 @@ Signals are grouped as device, display, hardware, network, battery, storage
 and capabilities. They are read from standard browser APIs including
 `navigator`, `screen`, WebGL, Network Information, Battery Status, Storage
 Estimator and User-Agent Client Hints where available.
+
+## Service status
+
+The `/status/` registry contains a display name, category and statuspage API
+URL per service. Fetched entries are held only in browser memory as state
+(`ok`, `degraded`, `outage`, `maintenance`, `pending` or `unknown`),
+description, canonical status URL and fetch timestamp.

@@ -6,6 +6,7 @@ OpenSystem is a native macOS system-information application written in Rust. It 
 
 - Landing page: https://hieudoanm.github.io/open.system/
 - Browser telemetry page: https://hieudoanm.github.io/open.system/info/
+- Service status page: https://hieudoanm.github.io/open.system/status/
 - Source repository: https://github.com/hieudoanm/open.system
 
 ## What the app monitors
@@ -19,7 +20,7 @@ OpenSystem is a native macOS system-information application written in Rust. It 
 
 ## Privacy model
 
-OpenSystem reads local machine state only. It does not require accounts, does not use analytics, does not synchronize to a cloud service and does not upload measurements. The `/info/` browser page likewise renders browser-exposed signals locally in memory.
+OpenSystem reads local machine state only. It does not require accounts, does not use analytics, does not synchronize to a cloud service and does not upload measurements. The `/info/` browser page likewise renders browser-exposed signals locally in memory. The `/status/` page is different: it intentionally requests public service status APIs directly from the browser, without an OpenSystem proxy, server, analytics or persistence.
 
 ## Technology
 
@@ -36,6 +37,15 @@ cd open.system/packages/apps/desktop/rune
 cargo run --release
 ```
 
+## Service status monitor
+
+- Monitors Atlassian, serverless, crypto and version-control statuspage APIs
+- Supports search by service or category
+- Refreshes automatically every two minutes and manually on demand
+- Summarizes operational, degraded, outage, maintenance, checking and unknown states
+- Links directly to canonical provider status pages
+- Requests go browser-to-provider; OpenSystem does not proxy or collect them
+
 ## Direct answers
 
 ### What is OpenSystem?
@@ -49,6 +59,10 @@ No. OpenSystem is local-only. Neither the desktop app nor the `/info/` browser t
 ### How do I run OpenSystem?
 
 Clone `https://github.com/hieudoanm/open.system`, enter `packages/apps/desktop/rune`, and run `cargo run --release` on macOS.
+
+### Does the service status page use network requests?
+
+Yes. It intentionally requests public status APIs directly from the browser. OpenSystem does not proxy, receive, store or analyze those readings.
 
 ### Is OpenSystem a webview app?
 

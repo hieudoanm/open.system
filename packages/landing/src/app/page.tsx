@@ -102,6 +102,11 @@ const FAQS = [
     answer:
       'No. The desktop app uses Rust with the native Rune UI framework. It does not embed Chromium, Electron, Tauri or another browser shell.',
   },
+  {
+    question: 'Does the service status page use network requests?',
+    answer:
+      'Yes. The service status page intentionally requests public status APIs directly from the browser. OpenSystem does not proxy, receive, store or analyze those readings.',
+  },
 ];
 
 const FAQ_JSON_LD = {
@@ -218,7 +223,7 @@ const HomePage: NextPage = () => (
       stats={[
         { value: '7', label: 'telemetry groups' },
         { value: '1', label: 'native binary' },
-        { value: '0', label: 'network requests' },
+        { value: '0', label: 'telemetry uploads' },
       ]}>
       <AppPreview />
     </Hero>
@@ -260,14 +265,14 @@ const HomePage: NextPage = () => (
     <section className="py-20">
       <div className="mx-auto w-full max-w-6xl px-5">
         <SectionHead
-          title="Browser-visible signals too."
-          description="The companion info page reads only the hardware, display, network, battery and storage capabilities your browser already exposes."
+          title="Companion browser tools."
+          description="Inspect the hardware signals your browser already exposes, or monitor public service statuspages directly from your browser."
         />
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {[
             [
-              'No upload',
-              'Every signal is collected in-memory and rendered locally in the page.',
+              'Browser info stays local',
+              'Browser telemetry is collected in-memory and rendered locally in the page.',
             ],
             [
               'Copyable report',
@@ -276,6 +281,10 @@ const HomePage: NextPage = () => (
             [
               'Live refresh',
               'Re-collect asynchronous battery, network and storage state on demand.',
+            ],
+            [
+              'Service status',
+              'Check public statuspage signals with search, grouping and automatic refresh.',
             ],
           ].map(([title, body]) => (
             <article
@@ -287,6 +296,14 @@ const HomePage: NextPage = () => (
               <p className="text-base-content/60 text-sm">{body}</p>
             </article>
           ))}
+        </div>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link href="/status/" className="btn btn-primary">
+            Open service status
+          </Link>
+          <Link href="/info/" className="btn btn-ghost">
+            Open browser info
+          </Link>
         </div>
       </div>
     </section>

@@ -10,6 +10,9 @@
   available.
 - **As a support engineer**, I want a copyable browser capability report.
   _Acceptance:_ `/info/` renders local signals and copies a text report.
+- **As an operator**, I want a compact view of public service health.
+  _Acceptance:_ `/status/` groups provider states, supports search and
+  refreshes manually or automatically.
 - **As a privacy-conscious user**, I want no hidden collection.
-  _Acceptance:_ no telemetry leaves the device and the site performs no
-  telemetry upload.
+  _Acceptance:_ no machine or browser telemetry leaves the device and the
+  site performs no telemetry upload.

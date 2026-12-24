@@ -19,6 +19,7 @@ describe('RootLayout', () => {
     expect(html).toContain('href="https://github.com/hieudoanm/open.system"');
     expect(html).toContain('rel="describedby"');
     expect(html).toContain('href="/llms.txt"');
+    expect(html).toContain('href="/status"');
   });
 
   it('embeds the theme initializer and rich JSON-LD graph', () => {

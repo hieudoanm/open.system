@@ -20,6 +20,10 @@ monochrome desktop interface.
 OpenSystem is local-only. It has no accounts, analytics, cloud sync or telemetry
 upload.
 
+The `/status/` companion page is a service monitor rather than a telemetry
+collector. It intentionally requests public statuspage APIs directly from the
+browser. OpenSystem does not proxy, receive, store or analyze those readings.
+
 ## Build from source
 
 ```sh
@@ -27,6 +31,12 @@ git clone https://github.com/hieudoanm/open.system
 cd open.system/packages/apps/desktop/rune
 cargo run --release
 ```
+
+## Service status monitor
+
+The `/status/` page monitors public statuspage APIs for Atlassian, serverless,
+crypto and version-control services. It supports search, grouped service lists,
+manual refresh and automatic refresh every two minutes.
 
 ## Frequently asked questions
 
@@ -47,6 +57,12 @@ device.
 Clone the repository, enter `packages/apps/desktop/rune`, and run
 `cargo run --release`. The native binary reads macOS system data and starts the
 Rune interface.
+
+### Does the service status page use network requests?
+
+Yes. The service status page intentionally requests public status APIs directly
+from the browser. OpenSystem does not proxy, receive, store or analyze those
+readings.
 
 ### Is OpenSystem built with Electron or a webview?
 

@@ -23,12 +23,14 @@ pnpm e2e:screenshots  # render out/ into screenshots/*.png
 - `src/components/molecules/` mirrors the shared components used by sibling
   `open.*` landing repos — pass content via props rather than forking them.
 - `/info/` is local-only browser telemetry; never upload or persist readings.
+- `/status/` intentionally performs direct browser-to-provider statuspage API
+  requests; do not add an OpenSystem proxy, persistence or analytics.
 - `e2e/screenshots.mjs` renders the production export with Playwright into
   `screenshots/`; regenerate those PNGs after intentional visual changes.
 - SEO/GEO metadata covers `sitemap.ts`, `robots.ts`, `manifest.ts`,
   `public/{humans,llms,llms-full}.txt`, and Markdown alternates in
-  `public/index.md` and `public/info/index.md`; keep them synchronized with
-  route and product-copy changes.
+  `public/index.md`, `public/info/index.md` and `public/status/index.md`; keep
+  them synchronized with route and product-copy changes.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

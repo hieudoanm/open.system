@@ -6,12 +6,13 @@ import robots from '../robots';
 import sitemap from '../sitemap';
 
 describe('sitemap', () => {
-  it('contains the canonical home and info routes exactly once', () => {
+  it('contains the canonical home, info and status routes exactly once', () => {
     const entries: MetadataRoute.Sitemap = sitemap();
     const urls = entries.map((entry) => entry.url);
     expect(urls).toEqual([
       'https://hieudoanm.github.io/open.system/',
       'https://hieudoanm.github.io/open.system/info/',
+      'https://hieudoanm.github.io/open.system/status/',
     ]);
     expect(new Set(urls).size).toBe(urls.length);
     expect(entries[0]).toMatchObject({
@@ -21,6 +22,10 @@ describe('sitemap', () => {
     expect(entries[1]).toMatchObject({
       changeFrequency: 'monthly',
       priority: 0.8,
+    });
+    expect(entries[2]).toMatchObject({
+      changeFrequency: 'weekly',
+      priority: 0.7,
     });
   });
 });
@@ -87,22 +92,31 @@ describe('GEO text files', () => {
     expect(llms).toContain(
       '[Browser telemetry](https://hieudoanm.github.io/open.system/info/index.md)'
     );
+    expect(llms).toContain(
+      '[Service status](https://hieudoanm.github.io/open.system/status/index.md)'
+    );
   });
 
-  it('ships Markdown alternates for the home and info pages', () => {
+  it('ships Markdown alternates for the home, info and status pages', () => {
     const home = readFileSync('public/index.md', 'utf8');
     const info = readFileSync('public/info/index.md', 'utf8');
+    const status = readFileSync('public/status/index.md', 'utf8');
     expect(home).toContain('# OpenSystem');
     expect(home).toContain('## Frequently asked questions');
     expect(home).toContain('cargo run --release');
     expect(info).toContain('# Browser system information');
     expect(info).toContain('zero network requests');
+    expect(status).toContain('# Service status');
+    expect(status).toContain('direct browser-to-provider requests');
   });
 
   it('ships an expanded llms-full.txt with concise answers for AI systems', () => {
     const full = readFileSync('public/llms-full.txt', 'utf8');
     expect(full).toContain('## Direct answers');
     expect(full).toContain('### Does OpenSystem upload system information?');
+    expect(full).toContain(
+      '### Does the service status page use network requests?'
+    );
     expect(full).toContain('No. OpenSystem is local-only.');
     expect(full).toContain('cargo run --release');
   });

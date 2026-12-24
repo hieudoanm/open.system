@@ -46,6 +46,7 @@ const BASE_PATH = '/open.system';
 const PAGES = [
   { path: '/', name: 'home' },
   { path: '/info', name: 'info' },
+  { path: '/status', name: 'status' },
 ];
 
 const VIEWPORT = { width: 1600, height: 900 }; // 16:9
@@ -110,6 +111,27 @@ try {
   const page = await browser.newPage({
     viewport: VIEWPORT,
     deviceScaleFactor: 2,
+  });
+
+  const indicators = ['none', 'minor', 'major', 'maintenance'];
+  const descriptions = {
+    none: 'All systems operational',
+    minor: 'Partially degraded service',
+    major: 'Major service outage',
+    maintenance: 'Scheduled maintenance',
+  };
+  let statusIndex = 0;
+  await page.route('**/api/v2/status.json', async (route) => {
+    const indicator = indicators[statusIndex++ % indicators.length];
+    const origin = new URL(route.request().url()).origin;
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        status: { indicator, description: descriptions[indicator] },
+        page: { url: origin },
+      }),
+    });
   });
 
   for (const [i, { path, name }] of PAGES.entries()) {
