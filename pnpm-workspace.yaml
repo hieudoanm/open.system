@@ -10,5 +10,5 @@ overrides:
   '@isaacs/nonrecursive-glob-match@1': 1.1.10
   glob@15: 15.0.10
   magic-string@1: 1.5.3
-  minimatch@11: 11.0.21
+  minimatch@11: 11.0.22
   path-scurry@4: 4.1.4
