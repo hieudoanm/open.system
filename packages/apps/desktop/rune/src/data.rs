@@ -84,6 +84,51 @@ impl Default for Snapshot {
     }
 }
 
+impl Snapshot {
+    /// Canned system stats for e2e/screenshots (`OPEN_SYSTEM_MOCK=1`) —
+    /// no real host name, hardware or usage figures.
+    pub fn mock() -> Self {
+        Self {
+            host_name: "mock-studio".into(),
+            model: "MacBook Pro".into(),
+            os_name: "macOS".into(),
+            os_version: "macOS 26.2".into(),
+            kernel_version: "25.2.0".into(),
+            arch: "arm64".into(),
+            cpu_brand: "Apple M4 Pro".into(),
+            cpu_usage: 42.0,
+            cpu_frequency_mhz: 4_200,
+            physical_cores: 12,
+            logical_cores: 12,
+            core_usages: (1..=12)
+                .map(|index| (format!("Core {index}"), index as f32 * 4.0))
+                .collect(),
+            load_one: 3.2,
+            load_five: 2.8,
+            load_fifteen: 2.4,
+            memory_used: 18 * 1024 * 1024 * 1024,
+            memory_total: 24 * 1024 * 1024 * 1024,
+            swap_used: 0,
+            swap_total: 1024 * 1024 * 1024,
+            gpu_vendor: "Apple".into(),
+            gpu_model: "Apple M4 Pro".into(),
+            gpu_usage: Some(31.0),
+            disk_name: "MockDisk".into(),
+            disk_fs: "APFS".into(),
+            disk_used: 420 * 1024 * 1024 * 1024,
+            disk_total: 1024 * 1024 * 1024 * 1024,
+            network_rx_rate: 1_200_000,
+            network_tx_rate: 300_000,
+            network_rx_total: 120 * 1024 * 1024 * 1024,
+            network_tx_total: 40 * 1024 * 1024 * 1024,
+            battery_percent: Some(86.0),
+            battery_state: Some("charging".into()),
+            uptime_secs: 90_000,
+            sampled_at: Instant::now(),
+        }
+    }
+}
+
 pub struct Monitor {
     system: System,
     networks: Option<Networks>,

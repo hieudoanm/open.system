@@ -1,5 +1,5 @@
 use rune::{col, el, row, text, Align, Color, El, ScrollSpec, TextStyle};
-use rune_kit::Kit;
+use rune_kit::{Button, ButtonVariant, ControlSize, Kit};
 
 use crate::data::{format_bytes, format_rate, format_uptime, percent, Snapshot};
 use crate::state::State;
@@ -221,6 +221,13 @@ pub fn view(state: &State, k: &Kit) -> El {
                     .font(k.ty.caption())
                     .color(theme::success()),
                 ),
+        )
+        .child(
+            Button::new(state.theme.label())
+                .variant(ButtonVariant::Outline)
+                .control_size(ControlSize::Small)
+                .on_press(|s: &mut State| s.theme = s.theme.cycle())
+                .build(k),
         );
 
     let hero = row()

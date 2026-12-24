@@ -7,7 +7,7 @@ fn poll(state: &mut State, _time: f64, tx: &mut rune::Tx) -> bool {
 }
 
 fn view_fn(state: &State, cx: &mut Cx<State>) -> El {
-    let kit = theme::linear_kit(cx.system_dark());
+    let kit = theme::linear_kit(state.theme.effective(cx.system_dark()));
     view::view(state, &kit)
 }
 
