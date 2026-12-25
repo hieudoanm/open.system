@@ -185,7 +185,7 @@ overrides:
   '@isaacs/nonrecursive-glob-match@1': 1.1.11
   glob@15: 15.0.10
   magic-string@1: 1.5.3
-  minimatch@11: 11.0.22
+  minimatch@11: 11.0.23
   path-scurry@4: 4.1.5
 
 importers:
@@ -2393,8 +2393,8 @@ packages:
     resolution: {integrity: sha512-I9jwMn07Sy/IwOj3zVkVik2JTvgpaykDZEigL6Rx6N9LbMywwUSMtxET+7lVoDLLd3O3IXwJwvuuns8UB/HeAg==}
     engines: {node: '>=4'}
 
-  minimatch@11.0.22:
-    resolution: {integrity: sha512-1/hfIjxy9W/DwrhEJSixQiEok82IMlLFK8Wsov3AkQrDz4nYD2jkRhSApxw0enJAodDGUf6Z14aS0IFj5f9SxA==}
+  minimatch@11.0.23:
+    resolution: {integrity: sha512-WHiydKyU5ZyO/Oyu3Cvgzx/P6Gxh8B7Gef9f+AprkOKVyFkCFuxPxvf1zCG1RUiQ1XkKINqazRCtpQSWgAm4Hw==}
     engines: {node: 20 || >=22}
 
   minimatch@3.1.5:
@@ -3427,7 +3427,7 @@ snapshots:
     dependencies:
       '@eslint/object-schema': 3.0.5
       debug: 4.4.3
-      minimatch: 11.0.22
+      minimatch: 11.0.23
     transitivePeerDependencies:
       - supports-color
 
@@ -3977,7 +3977,7 @@ snapshots:
       '@typescript-eslint/types': 8.77.0
       '@typescript-eslint/visitor-keys': 8.77.0
       debug: 4.4.3
-      minimatch: 11.0.22
+      minimatch: 11.0.23
       semver: 7.8.6
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.0(typescript@6.0.3)
@@ -4716,7 +4716,7 @@ snapshots:
       imurmurhash: 0.1.4
       is-glob: 4.0.3
       json-stable-stringify-without-jsonify: 1.0.1
-      minimatch: 11.0.22
+      minimatch: 11.0.23
       natural-compare: 1.4.0
       optionator: 0.9.4
     optionalDependencies:
@@ -4860,7 +4860,7 @@ snapshots:
 
   glob@15.0.10:
     dependencies:
-      minimatch: 11.0.22
+      minimatch: 11.0.23
       path-scurry: 4.1.5
 
   global-directory@5.0.0:
@@ -5262,7 +5262,7 @@ snapshots:
 
   min-indent@1.0.1: {}
 
-  minimatch@11.0.22:
+  minimatch@11.0.23:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.11
       brace-expansion: 5.1.6
