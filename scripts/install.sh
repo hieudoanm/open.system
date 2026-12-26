@@ -83,12 +83,18 @@ fi
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
-DMG="$TMP/desktop-open-system-macos.dmg"
-if download "desktop-open-system-macos.dmg" "$DMG" \
+MACHINE_ARCH="$(uname -m)"
+if [ "$MACHINE_ARCH" = "arm64" ]; then
+  APPLE_TRIPLE="aarch64-apple-darwin"
+else
+  MACHINE_ARCH="x86_64"
+  APPLE_TRIPLE="x86_64-apple-darwin"
+fi
+DMG_ASSET="open-system-${APPLE_TRIPLE}.dmg"
+DMG="$TMP/$DMG_ASSET"
+if download "$DMG_ASSET" "$DMG" \
     && hdiutil attach "$DMG" -mountpoint "$TMP/mnt" -nobrowse -quiet; then
-  MACHINE_ARCH="$(uname -m)"
-  [ "$MACHINE_ARCH" = "arm64" ] || MACHINE_ARCH="x86_64"
-  SRC="$TMP/mnt/$MACHINE_ARCH/$APP_NAME.app"
+  SRC="$TMP/mnt/$APP_NAME.app"
   if [ -d "$SRC" ]; then
     DEST="/Applications"
     [ -w "$DEST" ] || { DEST="$HOME/Applications"; mkdir -p "$DEST"; }

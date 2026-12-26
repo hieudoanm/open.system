@@ -1,39 +1,108 @@
 #!/usr/bin/env bash
-# Build OpenSystem release binaries and assemble macOS .app bundles
-# (arm64 + x86_64). Bundles are ad-hoc signed, not notarized.
+# Build open-system and package it as a macOS .app bundle plus a drag-install
+# DMG. Pass an Apple Rust target triple to package a non-native architecture.
+#
+#   ./scripts/package-app.sh                         # native macOS architecture
+#   ./scripts/package-app.sh x86_64-apple-darwin     # Intel build from ARM
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-DIST="$ROOT/target/dist"
-TARGET_DIR="${CARGO_TARGET_DIR:-$ROOT/target}"
+APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+REPO_ROOT="$(cd "$APP_DIR/../../../.." && pwd)"
+DIST="$APP_DIR/target/dist"
 APP_NAME="OpenSystem"
 BIN="open-system"
 BUNDLE_ID="com.open.system"
+ICON_PNG="$REPO_ROOT/assets/branding/png/square.png"
 
-cd "$ROOT"
+usage() {
+  cat <<'USAGE'
+Usage: package-app.sh [aarch64-apple-darwin|x86_64-apple-darwin]
 
-ARCHES=(arm64 x86_64)
-triple_for() {
-  case "$1" in
-    arm64) echo "aarch64-apple-darwin" ;;
-    x86_64) echo "x86_64-apple-darwin" ;;
-  esac
+Build the release open-system binary, assemble OpenSystem.app, ad-hoc sign it,
+and write a per-architecture drag-install DMG under target/dist/.
+USAGE
 }
 
-for ARCH in "${ARCHES[@]}"; do
-  TRIPLE="$(triple_for "$ARCH")"
-  APP="$DIST/stage-$ARCH/$APP_NAME.app"
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  usage
+  exit 0
+fi
+if [[ $# -gt 1 ]]; then
+  usage >&2
+  exit 2
+fi
 
-  rustup target add "$TRIPLE"
-  cargo build --release --target "$TRIPLE"
+[[ "$(uname -s)" == "Darwin" ]] || {
+  echo "error: .app packaging requires macOS" >&2
+  exit 1
+}
 
-  rm -rf "$APP"
-  mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-  cp "$TARGET_DIR/$TRIPLE/release/$BIN" "$APP/Contents/MacOS/$BIN"
-  cp "$ROOT/assets/OpenSystem.icns" "$APP/Contents/Resources/OpenSystem.icns"
-  chmod +x "$APP/Contents/MacOS/$BIN"
+HOST_TRIPLE="$(rustc -vV | awk '/^host:/ { print $2 }')"
+TARGET_EXPLICIT=false
+if [[ $# -eq 1 ]]; then
+  TARGET_EXPLICIT=true
+fi
+TARGET_TRIPLE="${1:-$HOST_TRIPLE}"
+case "$TARGET_TRIPLE" in
+  aarch64-apple-darwin | x86_64-apple-darwin) ;;
+  *)
+    echo "error: unsupported macOS target: $TARGET_TRIPLE" >&2
+    exit 2
+    ;;
+esac
 
-  cat > "$APP/Contents/Info.plist" <<PLIST
+for tool in cargo rustup sips iconutil hdiutil codesign shasum; do
+  command -v "$tool" >/dev/null 2>&1 || {
+    echo "error: $tool is required" >&2
+    exit 1
+  }
+done
+[[ -f "$ICON_PNG" ]] || {
+  echo "error: icon source not found: $ICON_PNG" >&2
+  exit 1
+}
+
+cd "$APP_DIR"
+# Cargo output lands in the workspace-root target/ when the crate is a
+# workspace member, otherwise in the crate-local target/.
+TARGET_DIR="$(cargo metadata --format-version 1 --no-deps 2>/dev/null | tr ',' '\n' | sed -n 's/.*"target_directory":"\([^"]*\)".*/\1/p' | head -1)"
+TARGET_DIR="${TARGET_DIR:-$APP_DIR/target}"
+if [[ "$TARGET_TRIPLE" == "$HOST_TRIPLE" && "$TARGET_EXPLICIT" == false ]]; then
+  cargo build --release --locked
+  BINARY="$TARGET_DIR/release/$BIN"
+else
+  installed_targets="$(rustup target list --installed)"
+  if ! grep -qx "$TARGET_TRIPLE" <<< "$installed_targets"; then
+    rustup target add "$TARGET_TRIPLE"
+  fi
+  cargo build --release --locked --target "$TARGET_TRIPLE"
+  BINARY="$TARGET_DIR/$TARGET_TRIPLE/release/$BIN"
+fi
+[[ -f "$BINARY" ]] || {
+  echo "error: build did not produce $BINARY" >&2
+  exit 1
+}
+
+mkdir -p "$DIST"
+ICONSET="$DIST/open-system.iconset"
+ICON_ICNS="$DIST/open-system.icns"
+rm -rf "$ICONSET"
+mkdir -p "$ICONSET"
+for size in 16 32 128 256 512; do
+  sips -z "$size" "$size" "$ICON_PNG" --out "$ICONSET/icon_${size}x${size}.png" >/dev/null
+  sips -z "$((size * 2))" "$((size * 2))" "$ICON_PNG" --out "$ICONSET/icon_${size}x${size}@2x.png" >/dev/null
+done
+iconutil -c icns "$ICONSET" -o "$ICON_ICNS"
+
+APP="$DIST/stage-$TARGET_TRIPLE/$APP_NAME.app"
+rm -rf "$APP"
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
+cp "$BINARY" "$APP/Contents/MacOS/$BIN"
+cp "$ICON_ICNS" "$APP/Contents/Resources/$BIN.icns"
+chmod +x "$APP/Contents/MacOS/$BIN"
+
+VERSION="$(awk -F'"' '/^version = / { print $2; exit }' "$APP_DIR/Cargo.toml")"
+cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
@@ -43,28 +112,40 @@ for ARCH in "${ARCHES[@]}"; do
   <key>CFBundleExecutable</key><string>$BIN</string>
   <key>CFBundleIdentifier</key><string>$BUNDLE_ID</string>
   <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
-  <key>CFBundleIconFile</key><string>OpenSystem</string>
+  <key>CFBundleIconFile</key><string>$BIN</string>
   <key>CFBundleName</key><string>$APP_NAME</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>0.0.1</string>
-  <key>CFBundleVersion</key><string>1</string>
-  <key>LSMinimumSystemVersion</key><string>13.0</string>
+  <key>CFBundleShortVersionString</key><string>$VERSION</string>
+  <key>CFBundleVersion</key><string>$VERSION</string>
+  <key>LSMinimumSystemVersion</key><string>14.0</string>
   <key>NSHighResolutionCapable</key><true/>
   <key>NSPrincipalClass</key><string>NSApplication</string>
 </dict>
 </plist>
 PLIST
-  printf 'APPL????' > "$APP/Contents/PkgInfo"
-  codesign --force --sign - "$APP"
+printf 'APPL????' > "$APP/Contents/PkgInfo"
 
-  mkdir -p "$DIST/bin"
-  cp "$TARGET_DIR/$TRIPLE/release/$BIN" "$DIST/bin/desktop-open-system-$TRIPLE"
-  chmod +x "$DIST/bin/desktop-open-system-$TRIPLE"
-  echo "Wrote $APP"
-done
+codesign --force --sign - "$APP"
 
-NATIVE_ARCH="$(uname -m)"
-[ "$NATIVE_ARCH" = "arm64" ] || NATIVE_ARCH="x86_64"
-rm -rf "$DIST/$APP_NAME.app"
-cp -R "$DIST/stage-$NATIVE_ARCH/$APP_NAME.app" "$DIST/$APP_NAME.app"
-echo "Wrote $DIST/$APP_NAME.app ($NATIVE_ARCH)"
+DMG="$DIST/open-system-$TARGET_TRIPLE.dmg"
+STAGING="$DIST/dmg-staging-$TARGET_TRIPLE"
+rm -rf "$DMG" "$DMG.sha256" "$STAGING"
+mkdir -p "$STAGING"
+cp -R "$APP" "$STAGING/$APP_NAME.app"
+ln -sf /Applications "$STAGING/Applications"
+hdiutil create \
+  -volname "$APP_NAME" \
+  -srcfolder "$STAGING" \
+  -ov -format UDZO \
+  "$DMG" >/dev/null
+rm -rf "$STAGING"
+shasum -a 256 "$DMG" | sed "s|$DIST/||" > "$DMG.sha256"
+
+if [[ "$TARGET_TRIPLE" == "$HOST_TRIPLE" ]]; then
+  rm -rf "$DIST/$APP_NAME.app"
+  cp -R "$APP" "$DIST/$APP_NAME.app"
+  echo "Wrote $DIST/$APP_NAME.app"
+fi
+
+echo "Wrote $APP"
+echo "Wrote $DMG"

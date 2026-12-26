@@ -47,35 +47,76 @@ jobs:
         run: cargo clippy --all-targets -- -D warnings
       - name: Test
         run: cargo test
-
   rune-build:
-    name: Rune - macOS release
-    if: github.event_name != 'pull_request'
-    needs: rune-quality
-    runs-on: macos-latest
+    name: Rune - Build ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            target: aarch64-apple-darwin
+          - os: macos-latest
+            target: x86_64-apple-darwin
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+          - os: windows-11-arm
+            target: aarch64-pc-windows-msvc
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
-      - name: Install Rust toolchain
+
+      - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
+
       - name: Cache cargo
         uses: Swatinem/rust-cache@v2.9.3
         with:
           workspaces: packages/apps/desktop/rune
-      - name: Build app bundles and binaries
-        run: packages/apps/desktop/rune/scripts/package-app.sh
-      - name: Package release artifacts
+          key: ${{ matrix.target }}
+
+      - name: Package .app + DMG (macOS)
+        if: runner.os == 'macOS'
+        working-directory: packages/apps/desktop/rune
+        shell: bash
+        run: ./scripts/package-app.sh ${{ matrix.target }}
+
+      - name: Build release executable (Windows)
+        if: runner.os == 'Windows'
+        working-directory: packages/apps/desktop/rune
+        shell: bash
         run: |
-          mkdir -p dist staging/arm64 staging/x86_64
-          cp -R "packages/apps/desktop/rune/target/dist/stage-arm64/OpenSystem.app" staging/arm64/
-          cp -R "packages/apps/desktop/rune/target/dist/stage-x86_64/OpenSystem.app" staging/x86_64/
-          hdiutil create -volname OpenSystem -srcfolder staging -ov -format UDZO \
-            "$GITHUB_WORKSPACE/dist/desktop-open-system-macos.dmg"
-          cp packages/apps/desktop/rune/target/dist/bin/desktop-open-system-* dist/
-      - name: Upload artifacts
+          rustup target add ${{ matrix.target }}
+          cargo build --release --locked --target ${{ matrix.target }}
+
+      - name: Stage Windows artifact
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          mkdir -p dist-rune
+          target_dir="$(cd packages/apps/desktop/rune && cargo metadata --format-version 1 --no-deps | tr ',' '\n' | sed -n 's/.*"target_directory":"\([^"]*\)".*/\1/p' | head -1)"
+          cp "$target_dir/${{ matrix.target }}/release/open-system.exe" "dist-rune/open-system-${{ matrix.target }}.exe"
+          cd dist-rune && sha256sum "open-system-${{ matrix.target }}.exe" > "open-system-${{ matrix.target }}.exe.sha256"
+
+      - name: Upload macOS artifact
+        if: runner.os == 'macOS'
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: desktop-open-system-macos
-          path: dist/*
+          name: open-system-${{ matrix.target }}
+          path: |
+            packages/apps/desktop/rune/target/dist/open-system-${{ matrix.target }}.dmg
+            packages/apps/desktop/rune/target/dist/open-system-${{ matrix.target }}.dmg.sha256
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload Windows artifact
+        if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: open-system-${{ matrix.target }}
+          path: |
+            dist-rune/open-system-${{ matrix.target }}.exe
+            dist-rune/open-system-${{ matrix.target }}.exe.sha256
           if-no-files-found: error
           retention-days: 7
