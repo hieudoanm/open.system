@@ -12,6 +12,12 @@ Native macOS system information, rendered as a calm monochrome command center.
 
 OpenSystem is a native Rust + Rune desktop app for understanding a Mac at a glance: CPU cores, memory pressure, storage, network interfaces, GPUs, load averages, uptime and battery health. The repository also contains a static landing site with a privacy-first `/info/` page that inspects the signals exposed to the current browser, plus a `/status/` monitor for public service statuspages.
 
+## Screenshots
+
+| Desktop app | System status |
+| --- | --- |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="packages/apps/desktop/rune/e2e/screenshots/dark/01-overview.png"><img alt="OpenSystem desktop app — CPU, memory, disks, network and GPU overview" src="packages/apps/desktop/rune/e2e/screenshots/light/01-overview.png"></picture> | ![System status page](packages/landing/screenshots/02-status.png) |
+
 ## Features
 
 - **Native desktop app** — Rust + Rune, no embedded browser shell.
