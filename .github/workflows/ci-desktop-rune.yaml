@@ -8,13 +8,13 @@ permissions:
     branches: ['master']
     paths:
       - 'packages/apps/desktop/rune/**'
-      - '.github/workflows/ci-rune.yaml'
+      - '.github/workflows/ci-desktop-rune.yaml'
       - 'rust-toolchain.toml'
       - 'Makefile'
   pull_request:
     paths:
       - 'packages/apps/desktop/rune/**'
-      - '.github/workflows/ci-rune.yaml'
+      - '.github/workflows/ci-desktop-rune.yaml'
       - 'rust-toolchain.toml'
       - 'Makefile'
   workflow_dispatch:

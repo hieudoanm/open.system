@@ -1,6 +1,6 @@
 # open.system
 
-[![CI / Rune](https://github.com/hieudoanm/open.system/actions/workflows/ci-rune.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/open.system/actions/workflows/ci-rune.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI / Rune](https://github.com/hieudoanm/open.system/actions/workflows/ci-desktop-rune.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/open.system/actions/workflows/ci-desktop-rune.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Topics: `macos`, `system-information`, `rust`, `rune`, `monitoring`, `desktop`
 
