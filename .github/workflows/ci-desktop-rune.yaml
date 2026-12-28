@@ -33,14 +33,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
-      - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
+      - name: Set up runtimes via ovm
+        uses: hieudoanm/open.version.manager@master
         with:
-          components: clippy, rustfmt
-      - name: Cache cargo
-        uses: Swatinem/rust-cache@v2.9.3
-        with:
-          workspaces: packages/apps/desktop/rune
+          install: 'rust'
       - name: Check formatting
         run: cargo fmt -- --check
       - name: Clippy
@@ -67,15 +63,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7.0.1
 
-      - name: Set up Rust
-        uses: dtolnay/rust-toolchain@stable
-
-      - name: Cache cargo
-        uses: Swatinem/rust-cache@v2.9.3
+      - name: Set up runtimes via ovm
+        uses: hieudoanm/open.version.manager@master
         with:
-          workspaces: packages/apps/desktop/rune
-          key: ${{ matrix.target }}
+          install: 'rust'
 
+      - name: Install Rust target ${{ matrix.target }}
+        run: ovm component add --target "${{ matrix.target }}"
       - name: Package .app + DMG (macOS)
         if: runner.os == 'macOS'
         working-directory: packages/apps/desktop/rune
@@ -87,7 +81,6 @@ jobs:
         working-directory: packages/apps/desktop/rune
         shell: bash
         run: |
-          rustup target add ${{ matrix.target }}
           cargo build --release --locked --target ${{ matrix.target }}
 
       - name: Stage Windows artifact
