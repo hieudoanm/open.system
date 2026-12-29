@@ -7,12 +7,11 @@
 set -euo pipefail
 
 APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-REPO_ROOT="$(cd "$APP_DIR/../../../.." && pwd)"
 DIST="$APP_DIR/target/dist"
 APP_NAME="OpenSystem"
 BIN="open-system"
 BUNDLE_ID="com.open.system"
-ICON_PNG="$REPO_ROOT/assets/branding/png/square.png"
+ICON_ICNS_SOURCE="$APP_DIR/assets/OpenSystem.icns"
 
 usage() {
   cat <<'USAGE'
@@ -51,14 +50,15 @@ case "$TARGET_TRIPLE" in
     ;;
 esac
 
-for tool in cargo rustup sips iconutil hdiutil codesign shasum; do
+for tool in cargo rustup hdiutil codesign shasum; do
   command -v "$tool" >/dev/null 2>&1 || {
     echo "error: $tool is required" >&2
     exit 1
   }
 done
-[[ -f "$ICON_PNG" ]] || {
-  echo "error: icon source not found: $ICON_PNG" >&2
+[[ -f "$ICON_ICNS_SOURCE" ]] || {
+  echo "error: icon source not found: $ICON_ICNS_SOURCE" >&2
+  echo "run scripts/generate-icon.sh first" >&2
   exit 1
 }
 
@@ -84,15 +84,8 @@ fi
 }
 
 mkdir -p "$DIST"
-ICONSET="$DIST/open-system.iconset"
 ICON_ICNS="$DIST/open-system.icns"
-rm -rf "$ICONSET"
-mkdir -p "$ICONSET"
-for size in 16 32 128 256 512; do
-  sips -z "$size" "$size" "$ICON_PNG" --out "$ICONSET/icon_${size}x${size}.png" >/dev/null
-  sips -z "$((size * 2))" "$((size * 2))" "$ICON_PNG" --out "$ICONSET/icon_${size}x${size}@2x.png" >/dev/null
-done
-iconutil -c icns "$ICONSET" -o "$ICON_ICNS"
+cp "$ICON_ICNS_SOURCE" "$ICON_ICNS"
 
 APP="$DIST/stage-$TARGET_TRIPLE/$APP_NAME.app"
 rm -rf "$APP"
