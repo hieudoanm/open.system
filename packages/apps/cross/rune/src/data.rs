@@ -5,6 +5,8 @@ use std::time::{Duration, Instant};
 
 use sysinfo::{Disks, Gpus, Networks, System};
 
+use crate::ports::HardwarePort;
+
 #[derive(Clone, Debug)]
 pub struct Snapshot {
     pub host_name: String,
@@ -38,6 +40,7 @@ pub struct Snapshot {
     pub network_tx_rate: u64,
     pub network_rx_total: u64,
     pub network_tx_total: u64,
+    pub ports: Vec<HardwarePort>,
     pub battery_percent: Option<f32>,
     pub battery_state: Option<String>,
     pub sampled_at: Instant,
@@ -77,6 +80,7 @@ impl Default for Snapshot {
             network_tx_rate: 0,
             network_rx_total: 0,
             network_tx_total: 0,
+            ports: Vec::new(),
             battery_percent: None,
             battery_state: None,
             sampled_at: Instant::now(),
@@ -121,6 +125,33 @@ impl Snapshot {
             network_tx_rate: 300_000,
             network_rx_total: 120 * 1024 * 1024 * 1024,
             network_tx_total: 40 * 1024 * 1024 * 1024,
+            ports: vec![
+                HardwarePort {
+                    count: 3,
+                    connector: "Thunderbolt 5 / USB4".into(),
+                    detail: "USB-C · 120 Gb/s".into(),
+                },
+                HardwarePort {
+                    count: 1,
+                    connector: "HDMI".into(),
+                    detail: "display/audio".into(),
+                },
+                HardwarePort {
+                    count: 1,
+                    connector: "SDXC card slot".into(),
+                    detail: "memory cards".into(),
+                },
+                HardwarePort {
+                    count: 1,
+                    connector: "MagSafe 3".into(),
+                    detail: "charging".into(),
+                },
+                HardwarePort {
+                    count: 1,
+                    connector: "3.5 mm headphone jack".into(),
+                    detail: "analog audio · high-Z".into(),
+                },
+            ],
             battery_percent: Some(86.0),
             battery_state: Some("charging".into()),
             uptime_secs: 90_000,
@@ -135,6 +166,7 @@ pub struct Monitor {
     gpus: Option<Gpus>,
     last_battery_probe: Option<Instant>,
     battery: (Option<f32>, Option<String>),
+    ports: Vec<HardwarePort>,
 }
 
 impl Monitor {
@@ -144,12 +176,14 @@ impl Monitor {
         system.refresh_memory();
         let networks = Networks::new_with_refreshed_list().ok();
         let gpus = Gpus::new_with_refreshed_list().ok();
+        let ports = crate::ports::inventory(&probe_model_identifier());
         Some(Self {
             system,
             networks,
             gpus,
             last_battery_probe: None,
             battery: (None, None),
+            ports,
         })
     }
 
@@ -260,6 +294,7 @@ impl Monitor {
             network_tx_rate,
             network_rx_total,
             network_tx_total,
+            ports: self.ports.clone(),
             battery_percent: self.battery.0,
             battery_state: self.battery.1.clone(),
             sampled_at: Instant::now(),
@@ -273,6 +308,16 @@ fn command_output(program: &str, args: &[&str]) -> Option<String> {
         .status
         .success()
         .then(|| String::from_utf8_lossy(&output.stdout).trim().to_string())
+}
+
+#[cfg(target_os = "macos")]
+fn probe_model_identifier() -> String {
+    command_output("sysctl", &["-n", "hw.model"]).unwrap_or_default()
+}
+
+#[cfg(not(target_os = "macos"))]
+fn probe_model_identifier() -> String {
+    String::new()
 }
 
 #[cfg(target_os = "macos")]

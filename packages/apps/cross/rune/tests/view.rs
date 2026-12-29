@@ -1,4 +1,5 @@
 use open_system_rune::data::{format_bytes, format_rate, format_uptime, percent, Snapshot};
+use open_system_rune::ports::HardwarePort;
 use open_system_rune::state::State;
 use open_system_rune::{theme, view};
 
@@ -19,6 +20,11 @@ fn fixture() -> Snapshot {
         memory_total: 24 * 1024 * 1024 * 1024,
         disk_used: 420 * 1024 * 1024 * 1024,
         disk_total: 1024 * 1024 * 1024 * 1024,
+        ports: vec![HardwarePort {
+            count: 2,
+            connector: "Thunderbolt 4 / USB4".into(),
+            detail: "USB-C · 40 Gb/s".into(),
+        }],
         battery_percent: Some(86.0),
         battery_state: Some("charging".into()),
         gpu_usage: Some(31.0),

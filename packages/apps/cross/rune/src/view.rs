@@ -2,6 +2,7 @@ use rune::{col, el, row, text, Align, Color, El, ScrollSpec, TextStyle};
 use rune_kit::{Button, ButtonVariant, ControlSize, Kit};
 
 use crate::data::{format_bytes, format_rate, format_uptime, percent, Snapshot};
+use crate::ports::HardwarePort;
 use crate::state::State;
 use crate::theme;
 
@@ -116,6 +117,35 @@ fn section(title: &'static str, rows: Vec<El>, k: &Kit) -> El {
     )
 }
 
+fn port_row(port: &HardwarePort, k: &Kit) -> El {
+    let value = if port.detail.is_empty() {
+        format!("{} × {}", port.count, port.connector)
+    } else {
+        format!("{} × {} · {}", port.count, port.connector, port.detail)
+    };
+    row().w_full().items_center().child(
+        text(value)
+            .font(k.ty.small)
+            .color(k.c.text_base)
+            .truncate()
+            .grow(1.0)
+            .flex_basis(0.0),
+    )
+}
+
+fn ports_section(snapshot: &Snapshot, k: &Kit) -> El {
+    let rows = if snapshot.ports.is_empty() {
+        vec![info_row("DETECTION", "No built-in ports found".into(), k)]
+    } else {
+        snapshot
+            .ports
+            .iter()
+            .map(|port| port_row(port, k))
+            .collect()
+    };
+    section("PORTS", rows, k)
+}
+
 fn section_grid(children: Vec<El>) -> El {
     row().w_full().gap(14.0).children(
         children
@@ -140,7 +170,11 @@ fn core_bars(snapshot: &Snapshot, k: &Kit) -> Vec<El> {
                         .color(k.c.text_faint)
                         .w(48.0),
                 )
-                .child(meter(*usage, theme::accent_hot(), k))
+                .child(el().grow(1.0).flex_basis(0.0).min_w(0.0).child(meter(
+                    *usage,
+                    theme::accent_hot(),
+                    k,
+                )))
                 .child(
                     text(format!("{usage:.0}%"))
                         .font(k.ty.mono)
@@ -405,7 +439,7 @@ pub fn view(state: &State, k: &Kit) -> El {
         .child(el().h(8.0))
         .child(header)
         .child(hero)
-        .child(section_grid(vec![hardware, os]))
+        .child(section_grid(vec![hardware, ports_section(snapshot, k), os]))
         .child(section_grid(vec![memory, network]))
         .child(section_grid(vec![cores, graphics]))
         .child(
