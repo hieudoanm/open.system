@@ -32,7 +32,7 @@ dense enough for operators, calm enough to leave open while working.
 
 | Surface                      | Purpose                                                   |
 | ---------------------------- | --------------------------------------------------------- |
-| `packages/apps/desktop/rune` | Native macOS telemetry app (`open-system`)                |
+| `packages/apps/cross/rune` | Native macOS telemetry app (`open-system`)                |
 | `packages/landing`           | Marketing site, `/info/` inspector and `/status/` monitor |
 | `assets`                     | Brand sources and generated site/release artwork          |
 | `scripts`                    | Install and release automation                            |

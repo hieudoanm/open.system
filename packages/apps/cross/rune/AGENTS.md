@@ -1,4 +1,4 @@
-# AGENTS.md — packages/apps/desktop/rune
+# AGENTS.md — packages/apps/cross/rune
 
 Native Rust/Rune system-information app. Package `open-system-rune`; binary
 `open-system`.

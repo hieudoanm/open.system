@@ -1,6 +1,6 @@
 # open.system
 
-[![CI / Rune](https://github.com/hieudoanm/open.system/actions/workflows/ci-desktop-rune.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/open.system/actions/workflows/ci-desktop-rune.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI / Rune](https://github.com/hieudoanm/open.system/actions/workflows/ci-cross-rune.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/open.system/actions/workflows/ci-cross-rune.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Topics: `macos`, `system-information`, `rust`, `rune`, `monitoring`, `desktop`
 
@@ -16,7 +16,7 @@ OpenSystem is a native Rust + Rune desktop app for understanding a Mac at a glan
 
 | Desktop app | System status |
 | --- | --- |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="packages/apps/desktop/rune/e2e/screenshots/dark/01-overview.png"><img alt="OpenSystem desktop app — CPU, memory, disks, network and GPU overview" src="packages/apps/desktop/rune/e2e/screenshots/light/01-overview.png"></picture> | ![System status page](packages/landing/screenshots/02-status.png) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="packages/apps/cross/rune/e2e/screenshots/dark/01-overview.png"><img alt="OpenSystem desktop app — CPU, memory, disks, network and GPU overview" src="packages/apps/cross/rune/e2e/screenshots/light/01-overview.png"></picture> | ![System status page](packages/landing/screenshots/02-status.png) |
 
 ## Features
 
@@ -32,7 +32,7 @@ OpenSystem is a native Rust + Rune desktop app for understanding a Mac at a glan
 
 ```text
 packages/
-  apps/desktop/rune/    # native Rust/Rune macOS app (binary: open-system)
+  apps/cross/rune/    # native Rust/Rune macOS app (binary: open-system)
   landing/              # Next.js static site: /, /info/ and /status/
 assets/                 # canonical branding SVGs and generated PNGs
 docs/                   # numbered product/engineering specification
@@ -45,7 +45,7 @@ crates/                 # reserved for future shared Rust libraries
 ### Run the desktop app
 
 ```bash
-cd packages/apps/desktop/rune
+cd packages/apps/cross/rune
 cargo run
 ```
 

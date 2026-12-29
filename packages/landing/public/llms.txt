@@ -14,13 +14,13 @@
 - The desktop app is written in Rust and uses the native Rune UI framework rather than an embedded browser shell.
 - The `/info/` page demonstrates browser-visible device, display, hardware, network, battery and storage signals entirely client-side.
 - The `/status/` page monitors public service status APIs with search, manual refresh and two-minute automatic refresh.
-- The project can be built from source with Cargo from `packages/apps/desktop/rune`.
+- The project can be built from source with Cargo from `packages/apps/cross/rune`.
 
 ## Build
 
 ```sh
 git clone https://github.com/hieudoanm/open.system
-cd open.system/packages/apps/desktop/rune
+cd open.system/packages/apps/cross/rune
 cargo run --release
 ```
 

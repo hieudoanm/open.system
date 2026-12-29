@@ -5,7 +5,7 @@
 Run from source:
 
 ```bash
-cd packages/apps/desktop/rune
+cd packages/apps/cross/rune
 cargo run
 ```
 

@@ -5,7 +5,7 @@ Next.js static landing site.
 
 ## Structure
 
-- `packages/apps/desktop/rune/` — standalone Rust/Rune app (`open-system`).
+- `packages/apps/cross/rune/` — standalone Rust/Rune app (`open-system`).
   It uses `sysinfo` for local CPU, memory, disks, networks and GPUs, plus
   `pmset` for macOS battery details.
 - `packages/landing/` — Next.js 16 static-export landing site with `/` and
@@ -19,7 +19,7 @@ Next.js static landing site.
 
 ```bash
 # Desktop app
-cd packages/apps/desktop/rune
+cd packages/apps/cross/rune
 cargo fmt -- --check
 cargo clippy --all-targets -- -D warnings
 cargo test

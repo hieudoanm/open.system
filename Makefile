@@ -2,7 +2,7 @@
 	rune-fmt rune-clippy rune-test landing-format landing-lint landing-typecheck \
 	landing-test landing-build
 
-RUNE_DIR := packages/apps/desktop/rune
+RUNE_DIR := packages/apps/cross/rune
 LANDING_DIR := packages/landing
 
 all: check

@@ -3,7 +3,7 @@
 ## Desktop app
 
 ```bash
-cd packages/apps/desktop/rune
+cd packages/apps/cross/rune
 cargo run
 cargo test
 cargo clippy --all-targets -- -D warnings

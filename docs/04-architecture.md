@@ -3,7 +3,7 @@
 ## Components
 
 ```text
-packages/apps/desktop/rune
+packages/apps/cross/rune
 ├── src/data.rs     # system collection through sysinfo + pmset
 ├── src/state.rs    # application state and refresh behavior
 ├── src/view.rs     # Rune/rune-kit view tree

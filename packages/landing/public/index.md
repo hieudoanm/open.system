@@ -28,7 +28,7 @@ browser. OpenSystem does not proxy, receive, store or analyze those readings.
 
 ```sh
 git clone https://github.com/hieudoanm/open.system
-cd open.system/packages/apps/desktop/rune
+cd open.system/packages/apps/cross/rune
 cargo run --release
 ```
 
@@ -54,7 +54,7 @@ device.
 
 ### How do I run OpenSystem on macOS?
 
-Clone the repository, enter `packages/apps/desktop/rune`, and run
+Clone the repository, enter `packages/apps/cross/rune`, and run
 `cargo run --release`. The native binary reads macOS system data and starts the
 Rune interface.
 

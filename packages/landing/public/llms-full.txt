@@ -33,7 +33,7 @@ OpenSystem reads local machine state only. It does not require accounts, does no
 
 ```sh
 git clone https://github.com/hieudoanm/open.system
-cd open.system/packages/apps/desktop/rune
+cd open.system/packages/apps/cross/rune
 cargo run --release
 ```
 
@@ -58,7 +58,7 @@ No. OpenSystem is local-only. Neither the desktop app nor the `/info/` browser t
 
 ### How do I run OpenSystem?
 
-Clone `https://github.com/hieudoanm/open.system`, enter `packages/apps/desktop/rune`, and run `cargo run --release` on macOS.
+Clone `https://github.com/hieudoanm/open.system`, enter `packages/apps/cross/rune`, and run `cargo run --release` on macOS.
 
 ### Does the service status page use network requests?
 

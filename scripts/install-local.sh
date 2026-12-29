@@ -3,7 +3,7 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-RUNE_DIR="$REPO_ROOT/packages/apps/desktop/rune"
+RUNE_DIR="$REPO_ROOT/packages/apps/cross/rune"
 INSTALL_DIR="${INSTALL_DIR:-$HOME/.local/bin}"
 APP_NAME="OpenSystem"
 BIN="open-system"

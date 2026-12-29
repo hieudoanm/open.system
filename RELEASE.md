@@ -31,7 +31,7 @@ cd open.system
 
 ## Repository layout
 
-- `packages/apps/desktop/rune/` — native Rust/Rune app.
+- `packages/apps/cross/rune/` — native Rust/Rune app.
 - `packages/landing/` — static Next.js landing site and browser `/info/` utility.
 - `assets/` — branding sources and generated images.
 - `docs/` — product and engineering specification.
@@ -39,7 +39,7 @@ cd open.system
 ## Validation
 
 ```sh
-cd packages/apps/desktop/rune
+cd packages/apps/cross/rune
 cargo fmt -- --check
 cargo clippy --all-targets -- -D warnings
 cargo test

@@ -5,7 +5,7 @@ information app and static landing site.
 
 ## Repository layout
 
-- `packages/apps/desktop/rune/` — native desktop app (`open-system` binary).
+- `packages/apps/cross/rune/` — native desktop app (`open-system` binary).
 - `packages/landing/` — Next.js static-export site with `/` and `/info/`.
 - `assets/` — canonical branding SVGs and generated PNGs.
 - `docs/` — numbered product and engineering specification.
@@ -17,7 +17,7 @@ information app and static landing site.
 git clone https://github.com/hieudoanm/open.system.git
 cd open.system
 pnpm install
-cd packages/apps/desktop/rune && cargo test
+cd packages/apps/cross/rune && cargo test
 ```
 
 Node 26 + pnpm 12 are required for the landing workspace. Rust 1.100.1 or
@@ -26,7 +26,7 @@ compatible stable Rust is required for the Rune app.
 ## Checks
 
 ```bash
-cd packages/apps/desktop/rune
+cd packages/apps/cross/rune
 cargo fmt -- --check
 cargo clippy --all-targets -- -D warnings
 cargo test

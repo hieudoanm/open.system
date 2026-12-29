@@ -75,7 +75,7 @@ const FEATURES: Feature[] = [
 
 const INSTALL_LINES = [
   '$ git clone https://github.com/hieudoanm/open.system',
-  '$ cd open.system/packages/apps/desktop/rune',
+  '$ cd open.system/packages/apps/cross/rune',
   '$ cargo run --release',
   '    Finished `release` profile [optimized]',
   '    Running `target/release/open-system`',
@@ -95,7 +95,7 @@ const FAQS = [
   {
     question: 'How do I run OpenSystem on macOS?',
     answer:
-      'Clone the repository, enter packages/apps/desktop/rune, and run cargo run --release. The native binary reads macOS system data and starts the Rune interface.',
+      'Clone the repository, enter packages/apps/cross/rune, and run cargo run --release. The native binary reads macOS system data and starts the Rune interface.',
   },
   {
     question: 'Is OpenSystem built with Electron or a webview?',

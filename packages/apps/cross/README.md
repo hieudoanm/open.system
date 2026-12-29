@@ -1,4 +1,4 @@
-# packages/apps/desktop — open.system desktop app
+# packages/apps/cross — open.system desktop app
 
 `open-system` — native system-information app. Single Rust binary built with
 Rune + rune-kit; data collection through `sysinfo` and `pmset`. See
