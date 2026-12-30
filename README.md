@@ -28,18 +28,6 @@ OpenSystem is a native Rust + Rune desktop app for understanding a Mac at a glan
 - **Static landing site** — Next.js 16 static export for GitHub Pages.
 - **Local-first privacy** — no accounts, analytics, telemetry upload or cloud dependency for machine telemetry; service-status checks go directly browser-to-provider.
 
-## Repository layout
-
-```text
-packages/
-  apps/cross/rune/    # native Rust/Rune macOS app (binary: open-system)
-  landing/              # Next.js static site: /, /info/ and /status/
-assets/                 # canonical branding SVGs and generated PNGs
-docs/                   # numbered product/engineering specification
-scripts/                # install, local-install and release helpers
-crates/                 # reserved for future shared Rust libraries
-```
-
 ## Get started
 
 ### Run the desktop app
@@ -90,17 +78,6 @@ Or install from this checkout:
 ```
 
 By default the macOS app is installed as `OpenSystem.app` in `/Applications` when writable, otherwise `~/Applications`. Raw binaries are installed to `~/.local/bin` when an app bundle is not appropriate.
-
-## Development
-
-Common tasks are collected in the root Makefile:
-
-```bash
-make rune-check       # fmt + clippy + tests for the desktop app
-make landing-check    # lint + typecheck + static build
-make check            # all repository checks
-make assets           # regenerate branding PNGs and sync landing public assets
-```
 
 ## Documentation
 

@@ -28,22 +28,3 @@ git clone https://github.com/hieudoanm/open.system
 cd open.system
 ./scripts/install-local.sh
 ```
-
-## Repository layout
-
-- `packages/apps/cross/rune/` — native Rust/Rune app.
-- `packages/landing/` — static Next.js landing site and browser `/info/` utility.
-- `assets/` — branding sources and generated images.
-- `docs/` — product and engineering specification.
-
-## Validation
-
-```sh
-cd packages/apps/cross/rune
-cargo fmt -- --check
-cargo clippy --all-targets -- -D warnings
-cargo test
-
-cd ../../landing
-pnpm lint && pnpm typecheck && pnpm build
-```
